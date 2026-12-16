@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>body{background:#888;margin:0}canvas{display:block;margin:10px;max-width:46vw;float:left}</style>
+</head><body>
+<script>
+const PAPER='#F5F3EE',INK='#1A1A1A',MUTED='#8A857C',RULE='#C9C5BC',HAZE='#E4E0D7';
+// Each scene lives in a 400x120 box. ops: [kind, pathOrArgs, style]
+const SCENES={
+ boat:[
+  ['line','M0 100 L170 100 M196 100 L400 100',{c:RULE,w:1}],
+  ['line','M120 110 L210 110 M250 112 L330 112',{c:'#DAD6CE',w:1}],
+  ['fill','M92 80 Q110 88 160 91 Q230 94 290 84 Q304 80 312 68 L316 69 Q312 86 292 92 Q230 102 160 99 Q108 96 88 82 Z'],
+  ['fill','M137 89 L138 72 Q139 64 146 62 Q153 64 155 72 L157 89 Z'],['fill','M140 62 Q146 48 152 62 Z'],
+  ['fill','M238 89 Q236 76 240 68 Q246 62 253 66 Q258 74 258 89 Z'],['fill','M241 64 Q248 50 255 64 Z'],
+  ['line','M254 76 L212 108',{w:1.6}],['line','M208 110 L218 106',{w:3.2}],
+  ['line','M110 102 C160 110 250 110 290 100',{w:1.2,a:.16}],
+ ],
+ olive:[
+  ['fill','M0 104 Q120 92 200 97 T400 95 L400 120 L0 120 Z',{c:HAZE}],
+  ['fill','M195 98 Q198 84 191 74 Q189 69 194 67 Q200 75 203 69 Q206 64 211 67 Q204 78 207 98 Z'],
+  ['ell',[176,56,26,12]],['ell',[204,47,31,14]],['ell',[232,57,23,11]],['ell',[190,65,18,7]],['ell',[222,66,17,6]],['ell',[160,63,10,5]],['ell',[248,64,10,5]],
+ ],
+ mountain:[
+  ['fill','M40 100 L150 100 L208 38 L226 54 L250 28 L330 100 L380 100 Z',{c:HAZE}],
+  ['line','M40 100 L150 100 L208 38 L226 54 L250 28 L330 100 L380 100',{w:1.4}],
+  ['line','M150 100 Q190 92 200 84 Q212 76 196 70 Q186 64 210 58 Q232 52 222 46 Q216 40 238 36',{w:1.2,dash:[3,4]}],
+  ['fill','M146 98 L147 90 Q148 86 151 86 Q154 86 155 90 L156 98 Z'],['circ',[151,83,2.6]],
+ ],
+ lighthouse:[
+  ['line','M0 100 L260 100',{c:RULE,w:1}],['line','M60 110 L180 110',{c:'#DAD6CE',w:1}],
+  ['fill','M262 100 Q284 86 318 88 Q336 90 350 100 Z'],
+  ['fill','M296 90 L300 46 L312 46 L316 90 Z'],
+  ['fill','M297 42 L315 42 L315 46 L297 46 Z'],['fill','M298 34 L314 34 L314 40 L298 40 Z'],['fill','M296 34 L306 24 L316 34 Z'],
+  ['line','M294 37 L190 22 M294 38 L180 44',{w:1,a:.35}],
+ ],
+ sprout:[
+  ['line','M60 100 L340 100',{c:RULE,w:1}],
+  ['fill','M160 100 Q200 88 240 100 Z',{c:HAZE}],
+  ['line','M200 96 Q198 78 202 62',{w:2}],
+  ['fill','M201 70 Q184 54 168 60 Q182 74 201 70 Z'],['fill','M202 62 Q216 44 236 48 Q224 66 202 62 Z'],
+ ],
+ gate:[
+  ['line','M20 100 L380 100',{c:RULE,w:1}],
+  ['line','M40 76 L176 76 M40 88 L176 88 M246 76 L360 76 M246 88 L360 88',{w:1.2,a:.5}],
+  ['line','M60 72 L60 100 M100 72 L100 100 M140 72 L140 100 M280 72 L280 100 M320 72 L320 100',{w:1.2,a:.5}],
+  ['fill','M176 56 L184 56 L184 100 L176 100 Z'],['fill','M240 56 L248 56 L248 100 L240 100 Z'],
+  ['line','M248 62 L282 74 L282 106 L248 98 Z M248 80 L282 90 M258 65 L258 101 M270 69 L270 104',{w:1.8}],
+  ['line','M196 120 L206 100 M226 120 L222 100',{w:1,a:.4}],
+ ],
+ bridge:[
+  ['line','M20 100 L120 100 M280 100 L380 100',{c:RULE,w:1}],
+  ['line','M130 108 L270 108 M160 114 L240 114',{c:'#DAD6CE',w:1}],
+  ['line','M110 100 Q200 50 290 100',{w:3.2}],
+  ['line','M118 82 Q200 36 282 82',{w:1.4}],
+  ['line','M140 87 L140 72 M170 71 L170 56 M200 66 L200 51 M230 71 L230 56 M260 87 L260 72',{w:1.4}],
+ ],
+ birds:[
+  ['line','M0 100 L400 100',{c:RULE,w:1}],['line','M90 110 L200 110 M240 112 L330 112',{c:'#DAD6CE',w:1}],
+  ['line','M160 50 Q170 42 180 50 Q190 42 200 50',{w:2}],['line','M214 36 Q222 30 230 36 Q238 30 246 36',{w:1.8}],['line','M244 60 Q250 55 256 60 Q262 55 268 60',{w:1.5}],
+ ],
+};
+function drawScene(ctx,name,x,y,w){
+  const s=w/400;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineCap='round';ctx.lineJoin='round';
+  for(const [k,d,o={}] of SCENES[name]){
+    ctx.globalAlpha=o.a??1;ctx.fillStyle=o.c||INK;ctx.strokeStyle=o.c||INK;ctx.lineWidth=o.w||1;ctx.setLineDash(o.dash||[]);
+    if(k==='fill')ctx.fill(new Path2D(d));
+    else if(k==='line')ctx.stroke(new Path2D(d));
+    else if(k==='ell'){ctx.beginPath();ctx.ellipse(d[0],d[1],d[2],d[3],0,0,7);ctx.fill();}
+    else if(k==='circ'){ctx.beginPath();ctx.arc(d[0],d[1],d[2],0,7);ctx.fill();}
+  }
+  ctx.restore();
+}
+function wrap(ctx,text,maxW){const words=text.split(' ');const lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+  lines.push(cur);
+  // balance: avoid a single orphan word on the last line
+  if(lines.length>1&&lines[lines.length-1].split(' ').length===1){const prev=lines[lines.length-2].split(' ');if(prev.length>2){lines[lines.length-1]=prev.pop()+' '+lines[lines.length-1];lines[lines.length-2]=prev.join(' ')}}
+  return lines}
+function spaced(ctx,text,x,y,track){ // letter-spaced centered text
+  const chars=[...text];const w=chars.reduce((a,c)=>a+ctx.measureText(c).width,0)+track*(chars.length-1);
+  let cx=x-w/2;ctx.textAlign='left';for(const c of chars){ctx.fillText(c,cx,y);cx+=ctx.measureText(c).width+track}ctx.textAlign='center'}
+const FORMATS={square:[1080,1080],story:[1080,1920],pin:[1000,1500]};
+function quoteCard(fmt,q){
+  const [W,H]=FORMATS[fmt];const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle=PAPER;x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=INK;
+  const sceneW=fmt==='square'?620:W*0.78, sceneH=sceneW*0.3;
+  const bottom=fmt==='square'?H-70:H-110;
+  // fit quote
+  const maxW=W*(fmt==='square'?0.74:0.76);
+  let size=fmt==='story'?84:72,lines,lh;
+  const area=(bottom-sceneH-90)-(fmt==='story'?560:300);
+  for(;size>=34;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,q.text,maxW);lh=size*1.3;if(lines.length*lh<=area-120)break}
+  const blockH=lines.length*lh+110;
+  const top=(fmt==='story'?420:fmt==='pin'?260:200);
+  const qTop=top+Math.max(0,(area-blockH)/2);
+  x.font=`400 ${fmt==='story'?230:190}px Lora`;x.fillText('“',W/2,qTop-10+ (fmt==='story'?120:95));
+  x.font=`400 ${size}px Lora`;
+  lines.forEach((l,i)=>x.fillText(l,W/2,qTop+120+i*lh+size*0.3));
+  x.font=`500 ${fmt==='square'?26:30}px Manrope`;x.fillStyle=MUTED;
+  const sy=qTop+120+lines.length*lh+size*0.3+36;
+  spaced(x,q.speaker,W/2,sy,0.6);
+  x.font=`400 ${fmt==='square'?22:26}px Lora`;x.font=`italic 400 ${fmt==='square'?24:28}px Lora`;x.fillText(q.title,W/2,sy+42);
+  drawScene(x,q.scene,(W-sceneW)/2,bottom-sceneH-40,sceneW);
+  x.fillStyle=MUTED;x.font=`500 ${fmt==='square'?20:24}px Manrope`;spaced(x,'BETWEEN CONFERENCES',W/2,bottom+10,6);
+  return c;
+}
+async function save(c,name,dir=''){const b=await new Promise(r=>c.toBlob(r,'image/png'));await fetch(`/save?name=${encodeURIComponent(name)}&dir=${encodeURIComponent(dir)}`,{method:'POST',body:b});}
+function show(c){document.body.appendChild(c)}
+window.ready=Promise.all([document.fonts.load('400 40px Lora'),document.fonts.load('italic 400 40px Lora'),document.fonts.load('500 20px Manrope'),document.fonts.load('400 20px Manrope')]);
+</script></body></html>
