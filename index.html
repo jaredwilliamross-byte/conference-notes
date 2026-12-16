@@ -135,6 +135,15 @@
       <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
       <div class="embed-crop">
       <iframe src="https://subscribe-forms.beehiiv.com/d33d1444-ec8d-455f-9f8e-8322f8c9303f" class="beehiiv-embed" data-test-id="beehiiv-embed" title="Subscribe to Between Conferences" frameborder="0" scrolling="no" style="width:311px;height:207px;display:block;border-radius:0!important;background-color:transparent;box-shadow:0 0 #0000;max-width:100%;"></iframe>
+      <script>
+        // Pass the visit's UTM tags to the signup form so Beehiiv records where each subscriber came from.
+        (function () {
+          var p = new URLSearchParams(location.search), f = document.querySelector('iframe.beehiiv-embed'), q = new URLSearchParams();
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
+          if (q.get('utm_source') && !q.get('utm_medium')) q.set('utm_medium', 'social');
+          if (f && q.toString()) f.src = f.src.split('?')[0] + '?' + q.toString();
+        })();
+      </script>
       </div>
       <p class="newsletter-note">Unsubscribe anytime.</p>
     </div>
