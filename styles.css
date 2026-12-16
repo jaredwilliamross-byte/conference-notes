@@ -196,11 +196,11 @@ footer a:hover { border-color: var(--ink); }
   .talk-session-tag { display: none; }
 }
 
-/* Beehiiv embed: crop the form's built-in padding into a slim ink band */
-.embed-crop { max-width: 440px; height: 64px; margin: 0 auto; overflow: hidden; border-radius: 999px; background: #1a1510; position: relative; }
+/* Beehiiv embed: crop the form's built-in 80px padding so only the field and button show */
+.embed-crop { max-width: 420px; height: 56px; margin: 0 auto; overflow: hidden; background: var(--paper); position: relative; }
 .embed-crop iframe { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 560px !important; max-width: none !important; }
 .hero h1, .talk-title, .popup-title { text-wrap: balance; }
 @media (max-width: 480px) {
-  .embed-crop { height: 54px; }
+  .embed-crop { height: 48px; }
   .embed-crop iframe { transform: translate(-50%, -50%) scale(0.76); }
 }
