@@ -127,6 +127,48 @@ function banner(W,H,safe,opts={}){
   if(opts.scene!==false){const scW=sw*0.55;drawScene(x,opts.scene||'boat',(W-scW)/2,cy+sh*0.5+14*k,scW);}
   return c;
 }
+
+// ---- Video layouts (1080x1920). Video window: 960x960 at (60,330). Captions: y 1330-1750. ----
+const VW={x:60,y:330,s:960};
+function blank(W,H,fill){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(fill){x.fillStyle=fill;x.fillRect(0,0,W,H)}x.textAlign='center';x.textBaseline='alphabetic';return [c,x]}
+function header(x,speaker,title,W){
+  x.fillStyle=MUTED;x.font='500 22px Manrope';spaced(x,'BETWEEN CONFERENCES',W/2,120,6);
+  x.fillStyle=INK;x.font='500 34px Manrope';spaced(x,speaker.toUpperCase(),W/2,210,2);
+  x.fillStyle=MUTED;x.font='italic 400 40px Lora';x.fillText(title,W/2,268);
+}
+function footer(x,W,H,text){x.fillStyle=MUTED;x.font='500 24px Manrope';spaced(x,text||'FREE WEEKLY EMAIL · LINK IN BIO',W/2,H-90,5)}
+// Background for a talk clip: header, a hairline frame where the video sits, footer.
+function clipBg(speaker,title){
+  const [c,x]=blank(1080,1920,PAPER);header(x,speaker,title,1080);
+  x.strokeStyle=RULE;x.lineWidth=2;x.strokeRect(VW.x-1,VW.y-1,VW.s+2,VW.s+2);
+  footer(x,1080,1920);return c;
+}
+// One caption chunk, transparent, sized for the caption band.
+function caption(text){
+  const [c,x]=blank(1080,420);x.fillStyle=INK;let size=60,lines;
+  for(;size>=40;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,text,920);if(lines.length<=3)break}
+  const lh=size*1.3,top=(420-lines.length*lh)/2+size;lines.forEach((l,i)=>x.fillText(l,540,top+i*lh));return c;
+}
+// Closing card: the ask.
+function endCard(){
+  const [c,x]=blank(1080,1920,PAPER);x.fillStyle=INK;
+  x.font='400 260px Lora';x.fillText('“',540,700);
+  x.font='400 76px Lora';x.fillText('Keep conference',540,880);x.fillText('with you.',540,975);
+  x.fillStyle=MUTED;x.font='italic 400 42px Lora';x.fillText('One idea from General Conference,',540,1090);x.fillText('in your inbox every week. Free.',540,1150);
+  x.fillStyle=INK;x.beginPath();x.roundRect(290,1260,500,110,55);x.fill();
+  x.fillStyle=PAPER;x.font='500 34px Manrope';spaced(x,'LINK IN BIO',540,1328,4);
+  drawScene(x,'boat',190,1480,700);footer(x,1080,1920,'BETWEEN CONFERENCES');return c;
+}
+// Animated-text frame: all lines laid out, the first k shown in ink, the rest faint.
+function kinetic(text,k,speaker,title,scene){
+  const [c,x]=blank(1080,1920,PAPER);header(x,speaker,title,1080);
+  let size=78,lines;for(;size>=46;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,text,880);if(lines.length*size*1.32<=900)break}
+  const lh=size*1.32,top=960-(lines.length*lh)/2+size*0.4;
+  x.fillStyle=INK;x.font='400 200px Lora';x.fillText('“',540,top-90);
+  x.font=`400 ${size}px Lora`;lines.forEach((l,i)=>{x.fillStyle=i<k?INK:HAZE;x.fillText(l,540,top+60+i*lh)});
+  if(scene)drawScene(x,scene,190,1500,700);footer(x,1080,1920);return c;
+}
+function kineticLines(text){const [c,x]=blank(10,10);let size=78,lines;for(;size>=46;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,text,880);if(lines.length*size*1.32<=900)break}return lines}
 function show(c){document.body.appendChild(c)}
 window.ready=Promise.all([document.fonts.load('400 40px Lora'),document.fonts.load('italic 400 40px Lora'),document.fonts.load('500 20px Manrope'),document.fonts.load('400 20px Manrope')]);
 </script></body></html>

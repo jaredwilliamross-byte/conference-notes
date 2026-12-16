@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script>
+// Headless job runner: loads render.html's functions, runs out/jobs/<job>.json, saves PNGs via server.py.
+(async()=>{
+  const q=new URLSearchParams(location.search);
+  const html=await (await fetch('render.html')).text();
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  await Promise.all([...doc.querySelectorAll('link[rel=stylesheet]')].map(l=>new Promise(r=>{const n=document.createElement('link');n.rel='stylesheet';n.href=l.href;n.onload=n.onerror=r;document.head.appendChild(n)})));
+  const code=[...doc.querySelectorAll('script')].map(s=>s.textContent).join('\n');
+  (0,eval)(code.replace(/^const /gm,'var ').replace(/^function show[^\n]*/m,''));
+  await window.ready;
+  for(const f of ['400 40px Lora','italic 400 40px Lora','500 20px Manrope','400 20px Manrope'])await document.fonts.load(f);
+  await document.fonts.ready;
+  if(![...document.fonts].some(f=>f.family.includes('Lora')&&f.status==='loaded'))throw new Error('Lora did not load');
+  const job=await (await fetch('out/jobs/'+q.get('job')+'.json')).json();
+  for(const op of job.ops){const c=window[op.fn](...op.args);
+    if(c instanceof HTMLCanvasElement)await save(c,op.name,op.dir||job.dir);
+    else await fetch(`/save?name=${encodeURIComponent(op.name)}&dir=${encodeURIComponent(op.dir||job.dir)}`,{method:'POST',body:JSON.stringify(c)});}
+  await fetch(`/save?name=${encodeURIComponent(q.get('job')+'.done')}&dir=jobs`,{method:'POST',body:'ok'});
+  document.title='DONE';
+})().catch(e=>{document.title='ERROR '+e;fetch(`/save?name=error.txt&dir=jobs`,{method:'POST',body:String(e.stack||e)})});
+</script></body></html>
