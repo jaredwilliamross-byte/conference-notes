@@ -211,3 +211,4 @@ footer a:hover { border-color: var(--ink); }
   .nl-hook { font-size: 1.2rem; }
   .nl-what { font-size: 0.8rem; padding: 0 8px; }
 }
+#subscribe { scroll-margin-top: 40px; }

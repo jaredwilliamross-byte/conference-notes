@@ -75,14 +75,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PKB3T3YLP2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PKB3T3YLP2');</script>
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
 </head>
 <body>
 
 <header class="hero">
   <div class="hero-top">
     <a class="wordmark" href="/">Between Conferences</a>
-    <nav class="hero-links" aria-label="Site"><a href="#talks">Talks</a><a href="https://betweenconferences.beehiiv.com/subscribe" target="_blank" rel="noopener">Newsletter</a></nav>
+    <nav class="hero-links" aria-label="Site"><a href="#talks">Talks</a><a href="#subscribe">Newsletter</a></nav>
   </div>
   <div class="hero-body">
     <div class="qmark" aria-hidden="true">&ldquo;</div>
@@ -120,7 +120,7 @@
 </svg>
 </header>
 
-<nav class="session-nav">
+<nav class="session-nav" id="talks">
   <div class="session-tabs" id="session-tabs"></div>
 </nav>
 
@@ -128,7 +128,7 @@
   <input class="search-input" type="search" id="search" placeholder="Search speakers, titles, quotes, or themes&hellip;" oninput="renderTalks()" />
 </div>
 
-<main class="container" id="talks">
+<main class="container">
   <section class="talks-section">
     <div class="session-header">
       <h2 class="session-title" id="session-label"></h2>
@@ -797,7 +797,7 @@ if(!localStorage.getItem('popup-dismissed')){
     <div class="popup-eyebrow">Free Weekly Newsletter</div>
     <h2 class="popup-title">Between Conferences</h2>
     <p class="popup-body">3 ideas &middot; 2 quotes &middot; 1 question<br>from General Conference — every week</p>
-    <a class="popup-btn" href="https://betweenconferences.beehiiv.com/subscribe" target="_blank" onclick="closePopup()">
+    <a class="popup-btn" href="#subscribe" onclick="closePopup()">
       Subscribe free &rarr;
     </a>
     <button class="popup-dismiss" onclick="closePopup()">No thanks, I'll pass</button>
