@@ -5,7 +5,7 @@ Builds social posts from General Conference talks on churchofjesuschrist.org.
 
   python3 make.py fetch  <talk-path>                  # e.g. 2026/10/13runia (downloads video + captions)
   python3 make.py find   <talk-path> "<quote>"        # print where the quote is spoken
-  python3 make.py clip   <talk-path> "<quote>" <id>   # framed talk clip with captions + end card
+  python3 make.py clip   <talk-path> "<quote>" <id>   # framed talk clip; full quote below, words darken as spoken
   python3 make.py kinetic <talk-path> "<quote>" <id> [scene]  # animated quote over the speaker's audio
   python3 make.py still  <talk-path> "<quote>" <id> <scene>   # square + story quote cards
   python3 make.py text   <talk-path>                  # full spoken text (to pick verbatim quotes)
@@ -186,34 +186,45 @@ def lead_in(path, seg, target=16.0, max_back=20.0):
     return words[best:i] + seg
 
 
+def sequence(items, out):
+    """Encode [(png, seconds), ...] as one 30 fps track with alpha (exact timing; the concat demuxer drifts)."""
+    inputs, labels = [], []
+    for i, (png, secs) in enumerate(items):
+        n = max(1, round(secs * 30))
+        inputs += ['-loop', '1', '-framerate', '30', '-t', f'{n / 30:.4f}', '-i', png]
+        labels.append(f'[{i}:v]format=rgba,trim=end_frame={n},setpts=PTS-STARTPTS[s{i}]')
+    graph = ';'.join(labels) + ';' + ''.join(f'[s{i}]' for i in range(len(items))) + f'concat=n={len(items)}:v=1:a=0[v]'
+    subprocess.run(FF + inputs + ['-filter_complex', graph, '-map', '[v]', '-c:v', 'png', out], check=True)
+    return out
+
+
 def clip(path, quote, pid, pad=0.35):
     meta = load(path)
-    a, b, seg, score = find(path, quote)
-    seg = lead_in(path, seg)
+    a, b, qseg, score = find(path, quote)
+    seg = lead_in(path, qseg)
     a = seg[0][1]
     a, b = max(0, a - pad), b + pad + 0.4
-    caps = chunks(seg)
+    text = curly(quote); text = text[0].upper() + text[1:]
+    shown = text.split()
+    # time at which display word k (1-based) has been spoken, mapped proportionally onto spoken words
+    t_k = [qseg[min(len(qseg) - 1, round(k * len(qseg) / len(shown)) - 1)][2] for k in range(1, len(shown) + 1)]
     tmp = f'post-{pid}'
     ops = [{'fn': 'clipBg', 'args': [meta['speaker'], meta['title']], 'name': 'bg.png'},
            {'fn': 'endCard', 'args': [], 'name': 'end.png'}]
-    ops += [{'fn': 'caption', 'args': [curly(t)], 'name': f'cap{i}.png'} for i, (t, _, _) in enumerate(caps)]
+    ops += [{'fn': 'quoteBand', 'args': [text, k], 'name': f'q{k}.png'} for k in range(len(shown) + 1)]
     d = render(tmp, ops, tmp)
     dur = b - a
+    # quote band as an image sequence: q0 until the first word, then q1..qn as each word lands
+    marks = [0.0] + [max(0.0, t - a) for t in t_k] + [dur]
+    band = sequence([(f'{d}/q{k}.png', marks[k + 1] - marks[k]) for k in range(len(shown) + 1)], os.path.join(d, 'band.mov'))
     inputs = ['-loop', '1', '-t', f'{dur:.3f}', '-i', f'{d}/bg.png',
-              '-ss', f'{a:.3f}', '-t', f'{dur:.3f}', '-i', meta['videofile']]
-    for i in range(len(caps)):
-        inputs += ['-loop', '1', '-t', f'{dur:.3f}', '-i', f'{d}/cap{i}.png']
-    # Square crop from the centre of the 16:9 frame, placed in the frame window.
-    f = ['[1:v]crop=ih:ih:(iw-ih)/2:0,scale=960:960,setsar=1[v]', '[0:v][v]overlay=60:330[b0]']
-    last = 'b0'
-    for i, (_, t0, t1) in enumerate(caps):
-        nxt = caps[i + 1][1] if i + 1 < len(caps) else t1 + 0.6
-        s, e = t0 - a, min(nxt, b) - a
-        f.append(f'[{last}][{i + 2}:v]overlay=0:1330:enable=\'between(t,{s:.3f},{e:.3f})\'[b{i + 1}]')
-        last = f'b{i + 1}'
-    f.append(f'[1:a]afade=t=in:d=0.15,afade=t=out:st={dur - 0.3:.3f}:d=0.3[a]')
+              '-ss', f'{a:.3f}', '-t', f'{dur:.3f}', '-i', meta['videofile'],
+              '-i', band]
+    f = ['[1:v]crop=ih:ih:(iw-ih)/2:0,scale=960:960,setsar=1[v]', '[0:v][v]overlay=60:330[b0]',
+         '[2:v]format=rgba[q]', '[b0][q]overlay=0:1310:shortest=0[b1]',
+         f'[1:a]afade=t=in:d=0.15,afade=t=out:st={dur - 0.3:.3f}:d=0.3[a]']
     main = os.path.join(d, 'main.mp4')
-    subprocess.run(FF + inputs + ['-filter_complex', ';'.join(f), '-map', f'[{last}]', '-map', '[a]'] + ENC + [main], check=True)
+    subprocess.run(FF + inputs + ['-filter_complex', ';'.join(f), '-map', '[b1]', '-map', '[a]', '-t', f'{dur:.3f}'] + ENC + [main], check=True)
     return finish(pid, main, d, meta, quote, 'clip', a, b, score)
 
 
@@ -237,17 +248,15 @@ def kinetic(path, quote, pid, scene=None):
     dur = b - a
     # first line appears as speaking starts; each later line when the previous one finishes
     starts = [0.0] + [max(0.0, t) for t in times[:-1]]
-    concat = os.path.join(d, 'k.txt')
-    with open(concat, 'w') as fh:
-        fh.write(f"file '{d}/k0.png'\nduration 0.25\n")
-        for k in range(1, len(lines) + 1):
-            s = max(0.25, starts[k - 1])
-            e = starts[k] if k < len(lines) else dur
-            fh.write(f"file '{d}/k{k}.png'\nduration {max(0.1, e - s):.3f}\n")
-        fh.write(f"file '{d}/k{len(lines)}.png'\n")
+    items = [(f'{d}/k0.png', 0.25)]
+    for k in range(1, len(lines) + 1):
+        st = max(0.25, starts[k - 1])
+        e = starts[k] if k < len(lines) else dur
+        items.append((f'{d}/k{k}.png', max(0.1, e - st)))
+    track = sequence(items, os.path.join(d, 'k.mov'))
     main = os.path.join(d, 'main.mp4')
-    subprocess.run(FF + ['-f', 'concat', '-safe', '0', '-i', concat, '-ss', f'{a:.3f}', '-t', f'{dur:.3f}', '-i', meta['videofile'],
-                         '-filter_complex', f'[0:v]fps=30,format=yuv420p[v];[1:a]afade=t=in:d=0.15,afade=t=out:st={dur - 0.4:.3f}:d=0.4[a]',
+    subprocess.run(FF + ['-i', track, '-ss', f'{a:.3f}', '-t', f'{dur:.3f}', '-i', meta['videofile'],
+                         '-filter_complex', f'[0:v]format=yuv420p[v];[1:a]afade=t=in:d=0.15,afade=t=out:st={dur - 0.4:.3f}:d=0.4[a]',
                          '-map', '[v]', '-map', '[a]', '-t', f'{dur:.3f}'] + ENC + [main], check=True)
     return finish(pid, main, d, meta, quote, 'kinetic', a, b, score)
 

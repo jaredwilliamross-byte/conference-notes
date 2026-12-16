@@ -74,3 +74,10 @@ YouTube Short: title ≤ 70 chars (the hook or the quote's first words + " | <Sp
 - If a tool fails twice, stop that step and note it in the report rather than retrying in a loop.
 - Never delete Buffer posts the user made or edited. Never change account settings, bios or links in a run.
 - If a channel shows as disconnected, note it in the report for the user to reconnect.
+
+## Quality check before every upload (added 2026-12-16)
+Any single frame may become the cover or a screenshot, so every frame must stand on its own.
+- Pull 5 frames from each video: start, 35%, 60%, 85%, and the last frame before the end card.
+- Every frame must show the complete quote. No partial sentences or caption fragments on screen.
+- The last frame before the end card must show the whole quote in ink, with nothing left grey.
+- Check that speaker name, talk title and fonts (Lora/Manrope) render correctly. If anything fails, fix and re-render; never upload it.

@@ -165,10 +165,25 @@ function kinetic(text,k,speaker,title,scene){
   let size=78,lines;for(;size>=46;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,text,880);if(lines.length*size*1.32<=900)break}
   const lh=size*1.32,top=960-(lines.length*lh)/2+size*0.4;
   x.fillStyle=INK;x.font='400 200px Lora';x.fillText('“',540,top-90);
-  x.font=`400 ${size}px Lora`;lines.forEach((l,i)=>{x.fillStyle=i<k?INK:HAZE;x.fillText(l,540,top+60+i*lh)});
+  x.font=`400 ${size}px Lora`;lines.forEach((l,i)=>{x.fillStyle=i<k?INK:PENDING;x.fillText(l,540,top+60+i*lh)});
   if(scene)drawScene(x,scene,190,1500,700);footer(x,1080,1920);return c;
 }
 function kineticLines(text){const [c,x]=blank(10,10);let size=78,lines;for(;size>=46;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,text,880);if(lines.length*size*1.32<=900)break}return lines}
+
+// Full quote under the video, words darkening as they are spoken (first k words in ink).
+const PENDING='#B4AFA5';
+function quoteLayout(x,text,maxW,boxH){
+  let size=58,lines;for(;size>=38;size-=2){x.font=`400 ${size}px Lora`;lines=wrap(x,text,maxW);if(lines.length*size*1.32<=boxH)break}
+  return {size,lines,lh:size*1.32};
+}
+function quoteBand(text,k){
+  const [c,x]=blank(1080,470);const {size,lines,lh}=quoteLayout(x,text,900,440);
+  x.font=`400 ${size}px Lora`;x.textAlign='left';const sp=x.measureText(' ').width;let idx=0;
+  const top=(470-lines.length*lh)/2+size*0.95;
+  lines.forEach((l,i)=>{const ws=l.split(' ');let w=x.measureText(l).width,cx=540-w/2;
+    for(const word of ws){x.fillStyle=idx<k?INK:PENDING;x.fillText(word,cx,top+i*lh);cx+=x.measureText(word).width+sp;idx++}});
+  return c;
+}
 function show(c){document.body.appendChild(c)}
 window.ready=Promise.all([document.fonts.load('400 40px Lora'),document.fonts.load('italic 400 40px Lora'),document.fonts.load('500 20px Manrope'),document.fonts.load('400 20px Manrope')]);
 </script></body></html>
