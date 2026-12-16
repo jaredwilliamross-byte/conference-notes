@@ -12,7 +12,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#1a1510" />
+  <meta name="theme-color" content="#F5F3EE" />
 
   <!-- Open Graph (Facebook, iMessage, LinkedIn previews) -->
   <meta property="og:type" content="website" />
@@ -72,354 +72,51 @@
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PKB3T3YLP2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PKB3T3YLP2');</script>
-  <style>
-    :root {
-      --cream: #faf8f3;
-      --cream2: #f3efe6;
-      --ink: #1a1510;
-      --ink2: #3d3628;
-      --ink3: #6b6050;
-      --gold: #b8860b;
-      --gold2: #d4a017;
-      --orange: #c44b1a;
-      --rule: #d9d0bc;
-      --white: #ffffff;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 300;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .masthead {
-      background: var(--ink);
-      color: var(--cream);
-      text-align: center;
-      padding: 60px 24px 48px;
-      position: relative;
-      overflow: hidden;
-    }
-    .masthead::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.03) 39px,rgba(255,255,255,0.03) 40px);
-    }
-    .masthead-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold2);
-      margin-bottom: 20px;
-    }
-    .masthead h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.4rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--cream);
-      margin-bottom: 16px;
-    }
-    .masthead-sub {
-      font-size: 1.05rem;
-      color: rgba(250,248,243,0.65);
-      font-style: italic;
-      margin-bottom: 32px;
-    }
-    .masthead-meta { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .masthead-pill {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(250,248,243,0.8);
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      padding: 6px 16px;
-      border-radius: 20px;
-    }
-
-    .newsletter-bar {
-      background: var(--ink);
-      border-top: 3px solid var(--gold2);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 40px 24px;
-      text-align: center;
-    }
-    .newsletter-bar-inner { max-width: 640px; margin: 0 auto; }
-    .nl-rule-row {
-      display: flex; align-items: center; gap: 14px;
-      margin-bottom: 20px;
-    }
-    .nl-rule {
-      flex: 1; height: 1px; background: rgba(212,160,23,0.3);
-    }
-    .nl-rule-text {
-      font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold2); white-space: nowrap; flex-shrink: 0;
-    }
-    .newsletter-heading {
-      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
-      color: var(--cream); margin-bottom: 10px; line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-    .newsletter-sub {
-      font-size: 0.92rem; color: rgba(250,248,243,0.5); margin-bottom: 0;
-      font-style: italic; line-height: 1.7;
-    }
-    .newsletter-cta {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--gold2); color: var(--ink);
-      padding: 14px 28px; border-radius: 4px;
-      font-family: 'Source Serif 4', serif; font-size: 0.95rem; font-weight: 500;
-      text-decoration: none; transition: background 0.15s; cursor: pointer;
-      border: none;
-    }
-    .newsletter-cta:hover { background: var(--gold); }
-    .newsletter-cta-arrow { font-size: 1.1rem; }
-
-    .session-nav {
-      background: var(--white);
-      border-bottom: 1px solid var(--rule);
-      position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 2px 8px rgba(26,21,16,0.06);
-    }
-    .session-tabs {
-      display: flex; overflow-x: auto; scrollbar-width: none;
-      max-width: 860px; margin: 0 auto; padding: 0 24px;
-    }
-    .session-tabs::-webkit-scrollbar { display: none; }
-    .stab {
-      flex-shrink: 0; padding: 16px 20px;
-      background: none; border: none; border-bottom: 2px solid transparent;
-      font-family: 'Source Serif 4', serif; font-size: 0.875rem;
-      color: var(--ink3); cursor: pointer; transition: all 0.15s; white-space: nowrap;
-    }
-    .stab:hover { color: var(--ink); }
-    .stab.active { color: var(--orange); border-bottom-color: var(--orange); font-weight: 500; }
-
-    .search-wrap { padding: 28px 24px 0; max-width: 860px; margin: 0 auto; }
-    .search-input {
-      width: 100%; padding: 12px 18px;
-      border: 1px solid var(--rule); border-radius: 6px;
-      background: var(--white); font-family: 'Source Serif 4', serif;
-      font-size: 0.95rem; color: var(--ink); transition: border-color 0.15s;
-    }
-    .search-input:focus { outline: none; border-color: var(--gold); }
-    .search-input::placeholder { color: var(--ink3); font-style: italic; }
-
-    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-    .talks-section { padding: 32px 0 80px; }
-    .session-header {
-      display: flex; align-items: baseline; gap: 16px;
-      margin-bottom: 28px; padding-bottom: 16px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .session-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; }
-    .session-count { font-size: 0.85rem; color: var(--ink3); }
-
-    .talk-card {
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      margin-bottom: 24px;
-      overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
-      animation: fadeUp 0.4s ease both;
-    }
-    .talk-card:hover { box-shadow: 0 8px 40px rgba(26,21,16,0.12); transform: translateY(-2px); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-
-    .talk-inner { padding: 28px 32px; }
-    .talk-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .talk-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--ink); color: var(--cream);
-      font-family: 'Playfair Display', serif; font-size: 0.75rem;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .talk-speaker { font-weight: 500; font-size: 0.9rem; color: var(--ink2); }
-    .talk-role { font-size: 0.78rem; color: var(--ink3); }
-    .talk-session-tag {
-      margin-left: auto; font-size: 0.72rem; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--gold);
-      background: rgba(184,134,11,0.08);
-      padding: 3px 10px; border-radius: 12px; white-space: nowrap;
-    }
-    .talk-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem; font-weight: 600; line-height: 1.3;
-      color: var(--ink); margin-bottom: 14px;
-    }
-    .talk-summary { font-size: 0.97rem; line-height: 1.75; color: var(--ink2); margin-bottom: 20px; }
-    .talk-quotes { border-left: 3px solid var(--gold2); padding-left: 18px; margin-bottom: 20px; }
-    .talk-quote { font-style: italic; font-size: 0.95rem; color: var(--ink2); line-height: 1.65; margin-bottom: 10px; }
-    .talk-quote:last-child { margin-bottom: 0; }
-    .talk-footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .scripture-pill {
-      font-size: 0.75rem; color: var(--ink3);
-      background: var(--cream2); border: 1px solid var(--rule);
-      padding: 3px 10px; border-radius: 12px;
-    }
-    .themes-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-    .theme-tag {
-      font-size: 0.72rem; color: var(--orange);
-      background: rgba(196,75,26,0.07);
-      padding: 2px 9px; border-radius: 10px;
-    }
-
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--ink3); font-style: italic; }
-
-    footer {
-      background: var(--ink); color: rgba(250,248,243,0.5);
-      text-align: center; padding: 40px 24px; font-size: 0.85rem;
-    }
-    footer a { color: var(--gold2); text-decoration: none; }
-
-
-
-    /* POPUP */
-    .popup-overlay {
-      position: fixed; inset: 0; z-index: 1000;
-      background: rgba(26,21,16,0.75);
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .popup-overlay.visible { opacity: 1; pointer-events: all; }
-    .popup {
-      background: var(--ink);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-top: 4px solid var(--gold2);
-      border-radius: 8px;
-      padding: 40px 36px;
-      max-width: 480px;
-      width: 100%;
-      position: relative;
-      transform: translateY(20px);
-      transition: transform 0.3s ease;
-      text-align: center;
-    }
-    .popup-overlay.visible .popup { transform: translateY(0); }
-    .popup-close {
-      position: absolute; top: 14px; right: 16px;
-      background: none; border: none; color: rgba(250,248,243,0.4);
-      font-size: 1.4rem; cursor: pointer; line-height: 1;
-      transition: color 0.15s;
-    }
-    .popup-close:hover { color: var(--cream); }
-    .popup-eyebrow {
-      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--gold2); margin-bottom: 14px;
-    }
-    .popup-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem; font-weight: 700;
-      color: var(--cream); line-height: 1.2; margin-bottom: 12px;
-    }
-    .popup-body {
-      font-size: 0.92rem; color: rgba(250,248,243,0.6);
-      font-style: italic; line-height: 1.6; margin-bottom: 28px;
-    }
-    .popup-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold2); color: var(--ink);
-      padding: 14px 28px; border-radius: 4px;
-      font-family: 'Source Serif 4', serif;
-      font-size: 0.95rem; font-weight: 500;
-      text-decoration: none; transition: background 0.15s;
-      margin-bottom: 14px;
-    }
-    .popup-btn:hover { background: var(--gold); }
-    .popup-dismiss {
-      display: block; margin: 0 auto; font-size: 0.8rem;
-      color: rgba(250,248,243,0.35); cursor: pointer;
-      background: none; border: none; font-family: inherit;
-      transition: color 0.15s;
-    }
-    .popup-dismiss:hover { color: rgba(250,248,243,0.6); }
-
-    /* SUBSCRIBE MODAL */
-    .subscribe-overlay {
-      position: fixed; inset: 0; z-index: 2000;
-      background: rgba(26,21,16,0.85);
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .subscribe-overlay.visible { opacity: 1; pointer-events: all; }
-    .subscribe-modal {
-      background: var(--white);
-      border-radius: 10px;
-      overflow: hidden;
-      width: 100%;
-      max-width: 660px;
-      position: relative;
-      transform: translateY(16px) scale(0.98);
-      transition: transform 0.25s ease;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
-    }
-    .subscribe-overlay.visible .subscribe-modal { transform: translateY(0) scale(1); }
-    .subscribe-modal-header {
-      background: var(--ink);
-      border-top: 3px solid var(--gold2);
-      padding: 16px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .subscribe-modal-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem; font-weight: 600; color: var(--cream);
-    }
-    .subscribe-modal-close {
-      background: none; border: none;
-      color: rgba(250,248,243,0.5); font-size: 1.4rem;
-      cursor: pointer; line-height: 1; transition: color 0.15s;
-    }
-    .subscribe-modal-close:hover { color: var(--cream); }
-    .subscribe-modal iframe {
-      display: block; width: 100%; border: none;
-      height: 320px;
-    }
-    @media (max-width: 600px) {
-      .talk-inner { padding: 20px; }
-      .talk-title { font-size: 1.1rem; }
-      .masthead h1 { font-size: 2rem; }
-      .talk-session-tag { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body>
 
-<header class="masthead">
-  <div class="masthead-eyebrow">196th Annual General Conference</div>
-  <h1>Conference Summaries</h1>
-  <p class="masthead-sub">Easter Weekend &middot; April 5&ndash;6, 2026 &middot; Salt Lake City</p>
-  <div class="masthead-meta">
-    <span class="masthead-pill">34 Talks</span>
-    <span class="masthead-pill">4 Sessions</span>
-    <span class="masthead-pill">He Is Risen</span>
+<header class="hero">
+  <div class="hero-top">
+    <a class="wordmark" href="/">Between Conferences</a>
+    <nav class="hero-links" aria-label="Site"><a href="#talks">Talks</a><a href="https://betweenconferences.beehiiv.com/subscribe" target="_blank" rel="noopener">Newsletter</a></nav>
   </div>
+  <div class="hero-body">
+    <div class="qmark" aria-hidden="true">&ldquo;</div>
+    <h1><span class="h1-kicker">April 2026 General Conference Summaries</span>Every talk.<br><em>Something to carry with&nbsp;you.</em></h1>
+    <p class="hero-sub">Summaries, key quotes and scriptures from all 34 talks of the 196th Annual General Conference, Easter weekend, April 5&ndash;6, 2026.</p>
+    <div class="newsletter-bar" id="subscribe">
+      <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+      <div class="embed-crop">
+      <iframe src="https://subscribe-forms.beehiiv.com/d33d1444-ec8d-455f-9f8e-8322f8c9303f" class="beehiiv-embed" data-test-id="beehiiv-embed" title="Subscribe to Between Conferences" frameborder="0" scrolling="no" style="width:311px;height:207px;display:block;border-radius:0!important;background-color:transparent;box-shadow:0 0 #0000;max-width:100%;"></iframe>
+      </div>
+      <p class="newsletter-note">Free weekly email &middot; 3 ideas, 2 quotes, 1 question</p>
+    </div>
+  </div>
+  <svg class="hero-scene" viewBox="0 0 1080 170" role="img" aria-label="Ink drawing of two people in a small boat on still water">
+  <g stroke="#C9C5BC" stroke-width="1" stroke-linecap="round">
+    <line x1="40" y1="128" x2="470" y2="128"/><line x1="520" y1="128" x2="1040" y2="128"/>
+    <line x1="300" y1="140" x2="420" y2="140" stroke="#DAD6CE"/><line x1="660" y1="142" x2="820" y2="142" stroke="#DAD6CE"/>
+    <line x1="180" y1="152" x2="250" y2="152" stroke="#E4E0D7"/><line x1="860" y1="156" x2="960" y2="156" stroke="#E4E0D7"/>
+  </g>
+  <g fill="#1A1A1A">
+    <path d="M452 104 Q470 112 520 115 Q590 118 650 108 Q664 104 672 92 L676 93 Q672 110 652 116 Q590 126 520 123 Q468 120 448 106 Z"/>
+    <path d="M497 113 L498 96 Q499 88 506 86 Q513 88 515 96 L517 113 Z"/>
+    <path d="M500 86 Q506 72 512 86 Z"/>
+    <path d="M598 113 Q596 100 600 92 Q606 86 613 90 Q618 98 618 113 Z"/>
+    <path d="M601 88 Q608 74 615 88 Z"/>
+  </g>
+  <g stroke="#1A1A1A" stroke-linecap="round" fill="none">
+    <path d="M614 100 L572 132" stroke-width="1.6"/>
+    <path d="M568 134 L578 130" stroke-width="3.2"/>
+    <path d="M470 126 C520 134 610 134 650 124" stroke-width="1.2" opacity=".16"/>
+    <path d="M500 132 C540 138 590 138 625 131" stroke-width="1" opacity=".1"/>
+  </g>
+</svg>
 </header>
-
-<div class="newsletter-bar">
-  <div class="newsletter-bar-inner">
-    <div class="nl-rule-row"><span class="nl-rule"></span><span class="nl-rule-text">Free Weekly Newsletter</span><span class="nl-rule"></span></div>
-    <h2 class="newsletter-heading">Between Conferences</h2>
-    <p class="newsletter-sub">Every week between conferences — 3 ideas, 2 quotes &amp; 1 question<br>to keep the spirit of General Conference alive</p>
-    <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
-    <iframe src="https://subscribe-forms.beehiiv.com/d33d1444-ec8d-455f-9f8e-8322f8c9303f" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width:311px;height:207px;margin:16px auto 0;display:block;border-radius:0!important;background-color:transparent;box-shadow:0 0 #0000;max-width:100%;"></iframe>
-  </div>
-</div>
 
 <nav class="session-nav">
   <div class="session-tabs" id="session-tabs"></div>
@@ -429,7 +126,7 @@
   <input class="search-input" type="search" id="search" placeholder="Search speakers, titles, quotes, or themes&hellip;" oninput="renderTalks()" />
 </div>
 
-<main class="container">
+<main class="container" id="talks">
   <section class="talks-section">
     <div class="session-header">
       <h2 class="session-title" id="session-label"></h2>
@@ -917,6 +614,7 @@
 </main>
 
 <footer>
+  <a class="wordmark" href="/">Between Conferences</a>
   <p>General Conference Summaries &nbsp;&middot;&nbsp; <a href="https://www.churchofjesuschrist.org/study/general-conference" target="_blank">Watch on ChurchofJesusChrist.org</a></p>
   <p style="margin-top:8px"><a href="/">October 2026 Conference</a></p>
   <p style="margin-top:8px">Community notes &middot; Not an official Church publication</p>
@@ -1098,7 +796,7 @@ if(!localStorage.getItem('popup-dismissed')){
     <h2 class="popup-title">Between Conferences</h2>
     <p class="popup-body">3 ideas &middot; 2 quotes &middot; 1 question<br>from General Conference — every week</p>
     <a class="popup-btn" href="https://betweenconferences.beehiiv.com/subscribe" target="_blank" onclick="closePopup()">
-      Subscribe Free &rarr;
+      Subscribe free &rarr;
     </a>
     <button class="popup-dismiss" onclick="closePopup()">No thanks, I'll pass</button>
   </div>
