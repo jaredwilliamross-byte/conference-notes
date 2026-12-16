@@ -3,6 +3,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Some apps (Instagram) encode "#subscribe" as "%23subscribe" inside the query string.
+    // Restore it as a real anchor before analytics reads the URL, then scroll to it.
+    (function () {
+      var s = location.search, m = s.match(/%23([\w-]+)$/i);
+      if (!m) return;
+      history.replaceState(null, '', location.pathname + s.slice(0, m.index) + '#' + m[1]);
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById(m[1]); if (el) el.scrollIntoView();
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>October 2026 General Conference Summaries — All 37 Talks, Quotes & Scriptures</title>
   <meta name="description" content="October 2026 General Conference talk summaries: key quotes and scriptures from all 37 talks by President Oaks, the Apostles, and other leaders of The Church of Jesus Christ of Latter-day Saints, October 3–4." />
@@ -857,7 +869,7 @@ function closePopupOnOverlay(e){
   if(e.target===document.getElementById('popup-overlay')) closePopup();
 }
 // Show after 30 seconds if not previously dismissed
-if(!localStorage.getItem('popup-dismissed')){
+if(!localStorage.getItem('popup-dismissed') && location.hash!=='#subscribe'){
   setTimeout(()=>{
     document.getElementById('popup-overlay').classList.add('visible');
   }, 30000);

@@ -105,6 +105,28 @@ function quoteCard(fmt,q){
   return c;
 }
 async function save(c,name,dir=''){const b=await new Promise(r=>c.toBlob(r,'image/png'));await fetch(`/save?name=${encodeURIComponent(name)}&dir=${encodeURIComponent(dir)}`,{method:'POST',body:b});}
+
+// ---- Profile assets ----
+// Avatar: ink square, off-white quote mark (matches favicon). Platforms crop to a circle, so the mark stays centered.
+function avatar(size=1080){
+  const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');
+  x.fillStyle=INK;x.fillRect(0,0,size,size);x.fillStyle=PAPER;x.textAlign='center';x.textBaseline='alphabetic';
+  x.font=`400 ${size*1.15}px Lora`;const m=x.measureText('“');x.fillText('“',size/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,size/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  return c;
+}
+// Banner: wordmark + tagline inside the platform's safe area, boat scene underneath.
+// safe = [w,h] of the area every device shows (centered).
+function banner(W,H,safe,opts={}){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle=PAPER;x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='alphabetic';
+  const [sw,sh]=safe, cy=H/2, k=sh/423;           // scale type to the safe-area height
+  x.fillStyle=INK;x.font=`400 ${88*k}px Lora`;x.fillText('“',W/2,cy-sh*0.16);
+  x.font=`400 ${66*k}px Lora`;x.fillText('Between Conferences',W/2,cy+sh*0.07);
+  x.fillStyle=MUTED;x.font=`italic 400 ${30*k}px Lora`;x.fillText(opts.tag||'Every conference talk, summarized. Something to carry with you.',W/2,cy+sh*0.22);
+  x.font=`500 ${19*k}px Manrope`;spaced(x,opts.foot||'FREE WEEKLY EMAIL · GENERALCONFERENCESUMMARIES.COM',W/2,cy+sh*0.38,4*k);
+  if(opts.scene!==false){const scW=sw*0.55;drawScene(x,opts.scene||'boat',(W-scW)/2,cy+sh*0.5+14*k,scW);}
+  return c;
+}
 function show(c){document.body.appendChild(c)}
 window.ready=Promise.all([document.fonts.load('400 40px Lora'),document.fonts.load('italic 400 40px Lora'),document.fonts.load('500 20px Manrope'),document.fonts.load('400 20px Manrope')]);
 </script></body></html>
