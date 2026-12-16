@@ -6,7 +6,7 @@ This file is the operating manual for the scheduled runs. State lives in `social
 
 | File | What it holds |
 |---|---|
-| `config.json` | Buffer org/channel ids, Beehiiv publication, links, review mode, posting slots |
+| `config.json` | Buffer org/channel ids, Beehiiv publication, links, auto_publish flag, posting slots |
 | `library.json` | Quotes with verified timestamps (`status`: ready / used / unmatched) |
 | `posts.json` | Every post made: id, format, test variables, Buffer post ids, metrics over time |
 | `learnings.md` | Running log of what was tested, what was learned, what changed |
@@ -66,7 +66,7 @@ YouTube Short: title ≤ 70 chars (the hook or the quote's first words + " | <Sp
    - After that: 70% to the best format(s) by median score, 30% to testing (the weakest format still gets 1 slot; new format ideas go here).
    - Change at most one variable per test. Write the decision and the reason in `learnings.md` before making anything.
 4. **Make.** Pick quotes from `library.json` (status `ready`, mix themes, about 1 in 4 from classic talks). To add classic quotes: `make.py list <yyyy/mm>`, `make.py text <talk>`, pick a verbatim line, confirm with `make.py find`, append to the library. Render with `make.py`. Look at a frame of every video (`ffmpeg -ss 3 -frames:v 1`) before uploading. Mark used quotes `used`.
-5. **Upload and schedule.** For each file: `upload_asset` with `file: {name, size}`, then `curl --fail-with-body -X PUT --data-binary @<path> "<upload.url>"`, then `create_post` per channel with the asset id. Respect the free plan: at most 10 posts in the queue at once, so fill it up to 10 at each run. Use `saveToDraft: true` while `config.review_mode_until` is in the future. Record Buffer post ids in `posts.json`.
+5. **Upload and schedule.** For each file: `upload_asset` with `file: {name, size}`, then `curl --fail-with-body -X PUT --data-binary @<path> "<upload.url>"`, then `create_post` per channel with the asset id. Respect the free plan: at most 10 posts in the queue at once, so fill it up to 10 at each run. Publish automatically: schedule with `mode: customScheduled` and `dueAt` (no drafts; the user chose on 2026-12-16 not to approve posts). Only posts that pass the quality check below may be scheduled. Record Buffer post ids in `posts.json`.
 6. **Report.** Write `social/reports/<date>.md`: subscribers this week vs. last, signups by source, top 3 posts and why, what was tested, what changes next. Keep it short and plain.
 
 ## Guardrails
